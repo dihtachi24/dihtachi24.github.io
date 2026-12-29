@@ -1,0 +1,170 @@
+/* ==========================================================================
+   Projects — compact list of repositories
+   ========================================================================== */
+
+.work {
+    margin-top: clamp(20px, 3vw, 30px);
+    animation: rise 0.7s var(--ease) 0.08s both;
+}
+
+.project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.project {
+    position: relative;
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(14px, 2vw, 22px);
+    padding: 16px 20px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(var(--blur));
+    backdrop-filter: blur(var(--blur));
+    text-align: left;
+    text-decoration: none;
+    color: inherit;
+    animation: rise 0.6s var(--ease) both;
+    animation-delay: calc(0.14s + var(--i, 0) * 0.07s);
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.project:hover,
+.project:has(.project__overlay:focus-visible) {
+    border-color: rgba(255, 255, 255, 0.26);
+    background: var(--glass-light);
+}
+
+/* Stretched link: clicking anywhere on the card opens the project. */
+.project__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 18px;
+    text-decoration: none;
+}
+
+.project__overlay:focus-visible {
+    border-radius: 18px;
+}
+
+.project__logo {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.42);
+    flex-shrink: 0;
+}
+
+.project__logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    text-align: left;
+}
+
+.project__name {
+    font-family: var(--mono);
+    font-size: clamp(1.05rem, 1.9vw, 1.35rem);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--tint, #ffffff);
+}
+
+.project__desc {
+    max-width: 64ch;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    line-height: 1.55;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+/* Right-aligned direct link, above the card overlay. */
+.project__link {
+    position: relative;
+    z-index: 2;
+    justify-self: end;
+    padding: 6px 2px;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    white-space: nowrap;
+    transition:
+        color 0.2s ease,
+        text-decoration-color 0.2s ease,
+        text-decoration-thickness 0.2s ease;
+}
+
+.project__link:hover {
+    color: #ffffff;
+    text-decoration-color: #ffffff;
+    text-decoration-thickness: 2px;
+}
+
+.work__noscript {
+    margin: 16px 0 0;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+@media (max-width: 640px) {
+    .project {
+        grid-template-columns: 58px minmax(0, 1fr) auto;
+        gap: 12px;
+        padding: 14px;
+        border-radius: 16px;
+    }
+    .project__overlay {
+        border-radius: 16px;
+    }
+    .project__logo {
+        width: 58px;
+        height: 58px;
+        border-radius: 13px;
+    }
+    .project__desc,
+    .project__link {
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .project {
+        grid-template-columns: 52px minmax(0, 1fr) auto;
+        gap: 10px;
+        padding: 12px;
+    }
+    .project__logo {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+    }
+    .project__link {
+        font-size: 0.66rem;
+    }
+}
