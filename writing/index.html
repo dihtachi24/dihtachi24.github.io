@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Writing - dihtachi</title>
+    <link rel="icon" href="/assets/images/dihtachi-modified.png">
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Stories and writing by dihtachi.">
+
+    <link rel="stylesheet" href="/assets/pages.css">
+    <link rel="stylesheet" href="/writing/style.css">
+</head>
+<body>
+    <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+    <canvas id="cloud-canvas"></canvas>
+
+    <main class="page">
+        <section id="library" aria-labelledby="page-title">
+            <header class="page-head">
+                <div>
+                    <p class="eyebrow">dihtachi / writing</p>
+                    <h1 class="page-title" id="page-title">Writing</h1>
+                </div>
+                <p class="page-sub">This is my writing. :D</p>
+            </header>
+
+            <div class="library">
+                <ol class="story-list">
+                    <li>
+                        <a class="story-row" href="#keeper">
+                            <span class="story-cover">
+                                <img src="/assets/images/covers/the_keeper (1).png" alt="" loading="lazy" draggable="false">
+                            </span>
+                            <span class="story-row__body">
+                                <span class="story-row__title">Keeper</span>
+                                <span class="story-row__excerpt">It was a dreary evening, the kind that coated the world in fog. Waves crashed against the shore relentlessly...</span>
+                                <span class="story-row__meta">
+                                    <span>Nov 2026</span>
+                                </span>
+                            </span>
+                            <span class="story-row__arrow" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="story-row" href="#dandelion">
+                            <span class="story-cover">
+                                <img src="/assets/images/covers/dandelions.png" alt="" loading="lazy" draggable="false">
+                            </span>
+                            <span class="story-row__body">
+                                <span class="story-row__title">Smell the Dandelions</span>
+                                <span class="story-row__excerpt">And even the dandelion, in all its youthful glory, bright mane, and proud bristles...</span>
+                                <span class="story-row__meta">
+                                    <span>April 2026</span>
+                                </span>
+                            </span>
+                            <span class="story-row__arrow" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="story-row" href="#templar">
+                            <span class="story-cover">
+                                <img src="/assets/images/covers/templars.png" alt="" loading="lazy" draggable="false">
+                            </span>
+                            <span class="story-row__body">
+                                <span class="story-row__title">Templar Vs. Titan</span>
+                                <span class="story-row__excerpt">But I knew no fear. My gauntlet tightened around the hilt of my sword. The oath burned in my chest, louder than fear, stronger than...</span>
+                                <span class="story-row__meta">
+                                    <span>Nov 2025</span>
+                                </span>
+                            </span>
+                            <span class="story-row__arrow" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="story-row" href="#halo">
+                            <span class="story-cover">
+                                <img src="/assets/images/covers/halo.png" alt="" loading="lazy" draggable="false">
+                            </span>
+                            <span class="story-row__body">
+                                <span class="story-row__title">The Halo</span>
+                                <span class="story-row__excerpt">The Neuroreality engine. I never meant it to be this. I remember the day it finally launched. People lined up for hours to experience...</span>
+                                <span class="story-row__meta">
+                                    <span>Nov 2025</span>
+                                </span>
+                            </span>
+                            <span class="story-row__arrow" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="story-row" href="#slenderman">
+                            <span class="story-cover">
+                                <img src="/assets/images/covers/slender.png" alt="" loading="lazy" draggable="false">
+                            </span>
+                            <span class="story-row__body">
+                                <span class="story-row__title">Slenderman</span>
+                                <span class="story-row__excerpt">The chilly air bit through my shirt. The leaves made way with satisfying noises. Crunch. Crunch. Crunch. The sound disturbed the...</span>
+                                <span class="story-row__meta">
+                                    <span>Nov 2025</span>
+                                </span>
+                            </span>
+                            <span class="story-row__arrow" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            </span>
+                        </a>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <article class="reader" id="reader" aria-labelledby="reader-title" hidden>
+            <div class="reader__panel">
+                <a class="reader__back" href="#">← all writing</a>
+
+                <p class="reader__kicker">
+                    <span class="meta-dim" id="reader-date"></span>
+                </p>
+
+                <h1 class="reader__title" id="reader-title"></h1>
+                <hr class="reader__rule">
+                <div class="prose" id="reader-body"></div>
+
+                <div class="reader__end">
+                    <a href="#">← all writing</a>
+                </div>
+            </div>
+        </article>
+
+        <footer class="site-footer">
+            <span>@dihtachi, <span data-year>2026</span></span>
+            <a href="/">← back to home</a>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/clouds.js"></script>
+    <script src="/assets/year.js"></script>
+    <script src="/writing/script.js"></script>
+</body>
+</html>
