@@ -1,0 +1,289 @@
+/* ==========================================================================
+   dihtachi — shared styles for the inner pages (writing, projects, art)
+   The homepage has its own stylesheets and does not use this file.
+   ========================================================================== */
+
+@font-face {
+    font-family: "grafiti";
+    src: url("/assets/fonts/TROLL%20KABB%E2%95%A1%20FONT.ttf") format("truetype");
+    ascent-override: 70%;
+    descent-override: 0%;
+    line-gap-override: 0%;
+    font-display: swap;
+}
+@font-face {
+    font-family: "pixel";
+    src: url("/assets/fonts/menu.woff2") format("woff2");
+    ascent-override: 70%;
+    descent-override: 0%;
+    line-gap-override: 0%;
+    font-display: swap;
+}
+
+:root {
+    /* hard poison purple — used flat, never tinted or blended */
+    --accent: #7102fb;
+
+    --bg: #000000;
+    --ink: #f2f2f2;
+    --ink-soft: #cfcfcf;
+    --muted: #8f8f8f;
+    --line: rgba(255, 255, 255, 0.09);
+
+    /* the same neutral frosted glass as the homepage card */
+    --glass: linear-gradient(rgba(0, 0, 0, 0.712), rgba(0, 0, 0, 0.712)), rgba(39, 39, 39, 0.45);
+    --glass-light: linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.62)), rgba(39, 39, 39, 0.45);
+    --blur: 8.5px;
+
+    --mono: ui-monospace, "Cascadia Code", "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+    --content: 1080px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) transparent;
+    -webkit-text-size-adjust: 100%;
+}
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 999px;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--mono);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+}
+
+body.is-locked {
+    overflow: hidden;
+}
+
+::selection {
+    background: var(--accent);
+    color: #000000;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+/* ---------- ambient background ---------- */
+
+#cloud-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.42;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.74) 40%, rgba(0, 0, 0, 0.88) 100%);
+}
+
+/* ---------- page shell ---------- */
+
+.page {
+    position: relative;
+    z-index: 2;
+    max-width: var(--content);
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: clamp(44px, 7vw, 88px) clamp(18px, 4vw, 40px) 56px;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 42ch);
+    align-items: end;
+    gap: 14px clamp(24px, 5vw, 72px);
+    padding-bottom: clamp(22px, 3.4vw, 36px);
+    border-bottom: 1px solid var(--line);
+    animation: rise 0.7s var(--ease) both;
+}
+
+.eyebrow {
+    margin: 0 0 14px;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+}
+
+.page-title {
+    margin: 0;
+    font-family: "grafiti", var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.3rem, 5.2vw, 3.7rem);
+    line-height: 1.08;
+    letter-spacing: 0.01em;
+    color: #ffffff;
+}
+
+.page-sub {
+    margin: 0 0 4px;
+    font-family: var(--mono);
+    font-size: 0.86rem;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+/* ---------- footer ---------- */
+
+.site-footer {
+    margin-top: auto;
+    padding-top: clamp(48px, 7vw, 84px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.site-footer a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.site-footer a:hover {
+    color: #ffffff;
+}
+
+/* ---------- reading progress bar ---------- */
+
+.read-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 200;
+    pointer-events: none;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+body.is-reading .read-progress {
+    opacity: 1;
+}
+
+/* ---------- motion ---------- */
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: scale(0.97) translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (max-width: 820px) {
+    .page-head {
+        grid-template-columns: 1fr;
+        align-items: start;
+    }
+    .page-sub {
+        max-width: 56ch;
+    }
+}
+
+@media (max-width: 520px) {
+    .page {
+        padding-top: 40px;
+    }
+    .site-footer {
+        font-size: 0.68rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.001ms !important;
+    }
+}
