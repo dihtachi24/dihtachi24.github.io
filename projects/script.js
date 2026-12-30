@@ -5,26 +5,33 @@ const projects = Array.isArray(window.projects) ? window.projects : [];
 const projectList = document.getElementById('project-list');
 
 // Allow links to be written without https:// (e.g. "example.com/project")
-// instead of the browser treating them as a path on this site.
+// instead of the browser treating them as a path on this site. Keep
+// root-relative/site-relative paths and hashes as-is.
 function normalizeUrl(value) {
     const href = String(value || '').trim();
     if (!href) return '';
-    if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return href;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith('/') || href.startsWith('#') || href.startsWith('.') ) return href;
     return `https://${href.replace(/^\/+/, '')}`;
 }
 
 function externalLink(href, className, label) {
     const anchor = document.createElement('a');
-    anchor.href = normalizeUrl(href);
-    anchor.target = '_blank';
-    anchor.rel = 'noopener noreferrer';
+    const normalized = normalizeUrl(href);
+    anchor.href = normalized;
+    const isExternal = /^[a-z][a-z0-9+.-]*:/i.test(normalized) && !normalized.startsWith(window.location.origin);
+    if (isExternal) {
+        anchor.target = '_blank';
+        anchor.rel = 'noopener noreferrer';
+    }
     anchor.className = className;
     if (label !== undefined) anchor.textContent = label;
 
-    const srNote = document.createElement('span');
-    srNote.className = 'sr-only';
-    srNote.textContent = ' (opens in a new tab)';
-    anchor.appendChild(srNote);
+    if (isExternal) {
+        const srNote = document.createElement('span');
+        srNote.className = 'sr-only';
+        srNote.textContent = ' (opens in a new tab)';
+        anchor.appendChild(srNote);
+    }
     return anchor;
 }
 
@@ -40,7 +47,8 @@ projects.forEach((project, index) => {
     // sits above it so it can be clicked independently.
     if (normalizeUrl(url)) {
         const overlay = externalLink(url, 'project__overlay');
-        overlay.setAttribute('aria-label', `Open ${name} (opens in a new tab)`);
+        const isExternal = overlay.target === '_blank';
+        overlay.setAttribute('aria-label', isExternal ? `Open ${name} (opens in a new tab)` : `Open ${name}`);
         card.appendChild(overlay);
     }
 
