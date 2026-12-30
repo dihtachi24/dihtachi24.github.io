@@ -1,0 +1,140 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Pokemon Binder - dihtachi</title>
+    <link rel="icon" href="/assets/images/dihtachi-modified.png">
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="This is a digitalized version of my pokemon binder. The prices may be slightly outdated, but you can flip through the pages to see my cards and sort them how I have them in my real binder. These are only cards I have.">
+
+    <link rel="stylesheet" href="/assets/pages.css">
+    <link rel="stylesheet" href="/pokemon-binder/viewer.css">
+</head>
+<body>
+    <canvas id="cloud-canvas"></canvas>
+
+    <main class="page viewer-shell">
+        <header class="page-head">
+            <div>
+                <p class="eyebrow">dihtachi / pokemon-binder /</p>
+                <h1 class="page-title">Pokemon Binder</h1>
+            </div>
+            <p class="page-sub">This is a digitalized version of my Pokémon binder. The prices may be slightly outdated, but you can flip through the pages to see my cards and sort them how I have them in my real binder. Rayquaza's my favorite :) </p>
+        </header>
+
+        <section class="summary viewer-summary" aria-label="Binder overview">
+            <div class="summary__stats">
+                <div class="stat">
+                    <span class="stat__label">Total Cards</span>
+                    <strong class="stat__value" id="viewer-cards">—</strong>
+                </div>
+                <div class="stat">
+                    <span class="stat__label">Total Binder Value</span>
+                    <strong class="stat__value" id="viewer-value">—</strong>
+                    <span class="stat__note" id="viewer-value-note">Locked-in card prices</span>
+                </div>
+            </div>
+            <div class="vdist" id="vdist" role="button" tabindex="0" aria-label="Price distribution chart. Click to change form." title="Click to change chart form">
+                <div class="vdist__head">
+                    <span class="stat__label">Price distribution</span>
+                    <span class="vdist__legend" id="vdist-legend"></span>
+                </div>
+                <div class="vdist__chart" id="vdist-chart"></div>
+            </div>
+            <div class="viewer-sort">
+                <label class="viewer-sort__label" for="viewer-sort">Order Cards</label>
+                <div class="viewer-sort__control">
+                    <select class="viewer-sort__select" id="viewer-sort" name="viewer-sort">
+                        <option value="type" selected>Type &amp; Health</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="price-asc">Price: Low to High</option>
+                    </select>
+                    <svg class="viewer-sort__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+            </div>
+        </section>
+
+        <section class="viewer-panel" aria-label="Binder spreads">
+            <div class="viewer-stage" id="viewer-stage" data-state="loading">
+                <div class="vbook" id="vbook">
+                    <div class="vbook__pages" id="vbook-pages">
+                        <div class="vbook__side vbook__side--left" id="viewer-left"></div>
+                        <div class="vbook__side vbook__side--right" id="viewer-right"></div>
+                    </div>
+                </div>
+
+                <div class="viewer-status" id="viewer-status" role="status" aria-live="polite">
+                    <div class="vstatus" id="viewer-status-panel"></div>
+                </div>
+            </div>
+
+            <nav class="viewer-controls" aria-label="Binder spreads">
+                <button type="button" class="vround" id="viewer-prev" aria-label="Previous sheet" title="Previous sheet (←)" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                </button>
+                <button type="button" class="vround" id="viewer-next" aria-label="Next sheet" title="Next sheet (→)" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </nav>
+            <noscript><p class="noscript">Enable JavaScript to flip through the binder viewer.</p></noscript>
+        </section>
+
+        <footer class="site-footer">
+            <span>@dihtachi, <span data-year>2026</span></span>
+            <a href="/">← back to home</a>
+        </footer>
+        <!-- "Here I rest, among the clouds, forever carved in glass." -->
+    </main>
+
+    <dialog class="vmodal" id="viewer-modal" aria-labelledby="vmodal-title">
+        <div class="vmodal__panel">
+            <button type="button" class="vmodal__close" id="vmodal-close" aria-label="Close card details">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+
+            <div class="vmodal__art">
+                <button type="button" class="vmodal__frame" id="vmodal-zoom" aria-label="View card full size" title="View full size">
+                    <img id="vmodal-image" src="" alt="" draggable="false">
+                    <span class="vmodal__expand" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                    </span>
+                </button>
+            </div>
+
+            <div class="vmodal__info">
+                <p class="vmodal__kicker" id="vmodal-kicker">Card details</p>
+                <h2 class="vmodal__title" id="vmodal-title"></h2>
+                <p class="vmodal__sub" id="vmodal-sub"></p>
+
+                <div class="vmodal__market">
+                    <span class="vmodal__label">TCGplayer market</span>
+                    <strong class="vmodal__price" id="vmodal-market">—</strong>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog class="vlightbox" id="vlightbox" aria-label="Card viewer">
+        <div class="vlightbox__stage" id="vlightbox-stage">
+            <button type="button" class="vlightbox__btn vlightbox__close" id="vlightbox-close" aria-label="Close viewer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+            <button type="button" class="vlightbox__btn vlightbox__prev" id="vlightbox-prev" aria-label="Previous card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <figure class="vlightbox__figure">
+                <img id="vlightbox-img" src="" alt="" draggable="false">
+                <figcaption class="vlightbox__cap" id="vlightbox-cap"></figcaption>
+            </figure>
+            <button type="button" class="vlightbox__btn vlightbox__next" id="vlightbox-next" aria-label="Next card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+    </dialog>
+
+    <script src="/pokemon-binder/viewer.js"></script>
+    <script src="/clouds.js"></script>
+    <script src="/assets/year.js"></script>
+</body>
+</html>
