@@ -11,6 +11,15 @@
 // project here makes it show up in both places.
 window.projects = [
     {
+        name: 'Pokemon Binder',
+        logo: '/assets/images/logos/masterball.png',
+        color: '#6761AB',
+        description: 'A digitalized version of my Pokémon binder. Flip through the pages to see my cards, sorted how I have them in my real binder.',
+        url: '/pokemon-binder/',
+        link: '/pokemon-binder/',
+        linkLabel: '/pokemon-binder/',
+    },
+    {
         name: 'Icarus Reborn',
         logo: '/assets/images/logos/icarus.png',
         color: '#EA8E17',
